@@ -1,0 +1,10 @@
+{
+  "page": "https://census.scad.gov.ae/home/population?tab=info&year=2024",
+  "read": "2026-11-27",
+  "note": "Population by Region 2024 table of the Abu Dhabi Census portal, typed from the page. The portal puts a bot check in front of repeated requests, so the page itself is not cached.",
+  "regions": {
+    "abu_dhabi": {"name": "Abu Dhabi", "population_2023": 2595390, "population_2024": 2823340, "growth_2024": 8.8},
+    "al_ain": {"name": "Al Ain", "population_2023": 945600, "population_2024": 986910, "growth_2024": 4.4},
+    "al_dhafra": {"name": "Al Dhafra", "population_2023": 306595, "population_2024": 325735, "growth_2024": 6.2}
+  }
+}

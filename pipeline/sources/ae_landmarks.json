@@ -1,0 +1,254 @@
+{
+ "rule": "Hand-picked from published lists: the UNESCO World Heritage property in the UAE, the best-known protected and natural sites, the records and the best-known museums, forts and old quarters of the emirates, and the places of worship that stand as national landmarks. Each item names the page its facts come from. Coordinates are checked against OpenStreetMap.",
+ "items": [
+  {
+   "id": "ae_al_ain_hili",
+   "name": "Cultural Sites of Al Ain: Hili Archaeological Park",
+   "short": "Hili Archaeological Park",
+   "kind": "unesco",
+   "lon": 55.7942,
+   "lat": 24.2929,
+   "ref": "https://whc.unesco.org/en/list/1343/",
+   "metrics": {
+    "inscribed": 2011,
+    "category": "Cultural"
+   },
+   "component": "Hili Archaeological Park"
+  },
+  {
+   "id": "ae_al_ain_oasis",
+   "name": "Al Ain Oasis",
+   "short": "Al Ain Oasis",
+   "kind": "unesco",
+   "lon": 55.7693,
+   "lat": 24.2152,
+   "ref": "https://whc.unesco.org/en/list/1343/",
+   "metrics": {
+    "inscribed": 2011,
+    "category": "Cultural"
+   },
+   "component": "Oases Areas"
+  },
+  {
+   "id": "ae_jebel_hafeet",
+   "name": "Jebel Hafeet",
+   "short": "Jebel Hafeet",
+   "kind": "natural",
+   "lon": 55.78,
+   "lat": 24.06,
+   "ref": "https://en.wikipedia.org/wiki/Jebel_Hafeet",
+   "metrics": {
+    "elevation_m": 1249
+   }
+  },
+  {
+   "id": "ae_jebel_jais",
+   "name": "Jebel Jais",
+   "short": "Jebel Jais",
+   "kind": "natural",
+   "lon": 56.1843,
+   "lat": 25.9534,
+   "ref": "https://en.wikipedia.org/wiki/Jebel_Jais",
+   "metrics": {
+    "elevation_m": 1934
+   }
+  },
+  {
+   "id": "ae_ras_al_khor",
+   "name": "Ras Al Khor Wildlife Sanctuary",
+   "short": "Ras Al Khor",
+   "kind": "natural",
+   "lon": 55.3221,
+   "lat": 25.1918,
+   "ref": "https://en.wikipedia.org/wiki/Ras_Al_Khor_Wildlife_Sanctuary",
+   "metrics": {}
+  },
+  {
+   "id": "ae_liwa",
+   "name": "Liwa Oasis and the Empty Quarter dunes",
+   "short": "Liwa",
+   "kind": "natural",
+   "lon": 53.79,
+   "lat": 23.14,
+   "ref": "https://en.wikipedia.org/wiki/Liwa_Oasis",
+   "metrics": {}
+  },
+  {
+   "id": "ae_sir_bani_yas",
+   "name": "Sir Bani Yas Island",
+   "short": "Sir Bani Yas",
+   "kind": "natural",
+   "lon": 52.6,
+   "lat": 24.33,
+   "ref": "https://en.wikipedia.org/wiki/Sir_Bani_Yas",
+   "metrics": {}
+  },
+  {
+   "id": "ae_burj_khalifa",
+   "name": "Burj Khalifa",
+   "short": "Burj Khalifa",
+   "kind": "landmark",
+   "lon": 55.2744,
+   "lat": 25.1972,
+   "ref": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "metrics": {
+    "height_m": 828
+   },
+   "record": "The tallest building in the world"
+  },
+  {
+   "id": "ae_burj_al_arab",
+   "name": "Burj Al Arab",
+   "short": "Burj Al Arab",
+   "kind": "landmark",
+   "lon": 55.1853,
+   "lat": 25.1412,
+   "ref": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+   "metrics": {
+    "height_m": 321
+   }
+  },
+  {
+   "id": "ae_palm_jumeirah",
+   "name": "Palm Jumeirah",
+   "short": "Palm Jumeirah",
+   "kind": "landmark",
+   "lon": 55.139,
+   "lat": 25.1124,
+   "ref": "https://en.wikipedia.org/wiki/Palm_Jumeirah",
+   "metrics": {}
+  },
+  {
+   "id": "ae_museum_of_the_future",
+   "name": "Museum of the Future",
+   "short": "Museum of the Future",
+   "kind": "landmark",
+   "lon": 55.2818,
+   "lat": 25.2192,
+   "ref": "https://en.wikipedia.org/wiki/Museum_of_the_Future",
+   "metrics": {}
+  },
+  {
+   "id": "ae_dubai_frame",
+   "name": "Dubai Frame",
+   "short": "Dubai Frame",
+   "kind": "landmark",
+   "lon": 55.3004,
+   "lat": 25.2354,
+   "ref": "https://en.wikipedia.org/wiki/Dubai_Frame",
+   "metrics": {}
+  },
+  {
+   "id": "ae_al_fahidi",
+   "name": "Al Fahidi Historical Neighbourhood",
+   "short": "Al Fahidi",
+   "kind": "landmark",
+   "lon": 55.3001,
+   "lat": 25.2642,
+   "ref": "https://en.wikipedia.org/wiki/Al_Fahidi_Historical_Neighbourhood",
+   "metrics": {}
+  },
+  {
+   "id": "ae_etihad_museum",
+   "name": "Etihad Museum",
+   "short": "Etihad Museum",
+   "kind": "landmark",
+   "lon": 55.2693,
+   "lat": 25.2414,
+   "ref": "https://en.wikipedia.org/wiki/Etihad_Museum",
+   "metrics": {}
+  },
+  {
+   "id": "ae_louvre_abu_dhabi",
+   "name": "Louvre Abu Dhabi",
+   "short": "Louvre Abu Dhabi",
+   "kind": "landmark",
+   "lon": 54.3986,
+   "lat": 24.5336,
+   "ref": "https://en.wikipedia.org/wiki/Louvre_Abu_Dhabi",
+   "metrics": {}
+  },
+  {
+   "id": "ae_qasr_al_hosn",
+   "name": "Qasr Al Hosn",
+   "short": "Qasr Al Hosn",
+   "kind": "landmark",
+   "lon": 54.3541,
+   "lat": 24.4824,
+   "ref": "https://en.wikipedia.org/wiki/Qasr_al-Hosn",
+   "metrics": {}
+  },
+  {
+   "id": "ae_heart_of_sharjah",
+   "name": "Heart of Sharjah",
+   "short": "Heart of Sharjah",
+   "kind": "landmark",
+   "lon": 55.3841,
+   "lat": 25.3584,
+   "ref": "https://en.wikipedia.org/wiki/Heart_of_Sharjah",
+   "metrics": {}
+  },
+  {
+   "id": "ae_fujairah_fort",
+   "name": "Fujairah Fort",
+   "short": "Fujairah Fort",
+   "kind": "landmark",
+   "lon": 56.3371,
+   "lat": 25.1386,
+   "ref": "https://en.wikipedia.org/wiki/Fujairah_Fort",
+   "metrics": {}
+  },
+  {
+   "id": "ae_dhayah_fort",
+   "name": "Dhayah Fort",
+   "short": "Dhayah Fort",
+   "kind": "landmark",
+   "lon": 56.0606,
+   "lat": 25.8843,
+   "ref": "https://en.wikipedia.org/wiki/Dhayah_Fort",
+   "metrics": {}
+  },
+  {
+   "id": "ae_mleiha",
+   "name": "Mleiha Archaeological Site",
+   "short": "Mleiha",
+   "kind": "landmark",
+   "lon": 55.8769,
+   "lat": 25.1194,
+   "ref": "https://en.wikipedia.org/wiki/Mleiha",
+   "metrics": {}
+  },
+  {
+   "id": "ae_sheikh_zayed_mosque",
+   "name": "Sheikh Zayed Grand Mosque",
+   "short": "Sheikh Zayed Grand Mosque",
+   "kind": "sacred",
+   "lon": 54.475,
+   "lat": 24.4128,
+   "ref": "https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque",
+   "metrics": {}
+  },
+  {
+   "id": "ae_jumeirah_mosque",
+   "name": "Jumeirah Mosque",
+   "short": "Jumeirah Mosque",
+   "kind": "sacred",
+   "lon": 55.2655,
+   "lat": 25.2339,
+   "ref": "https://en.wikipedia.org/wiki/Jumeirah_Mosque",
+   "metrics": {}
+  },
+  {
+   "id": "ae_al_bidyah_mosque",
+   "name": "Al Bidyah Mosque",
+   "short": "Al Bidyah Mosque",
+   "kind": "sacred",
+   "lon": 56.3563,
+   "lat": 25.4485,
+   "ref": "https://en.wikipedia.org/wiki/Al_Bidyah_Mosque",
+   "metrics": {}
+  }
+ ],
+ "page": "https://whc.unesco.org/en/list/1343/",
+ "read": "2026-11-27"
+}
