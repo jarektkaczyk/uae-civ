@@ -143,7 +143,7 @@ function measure(ctx, city, yields, nation, L) {
   const capital = isCapital(city);
   if (capital) nameW += L.star + 3;
   ctx.font = L.pop;
-  const pop = popShort(city.population);
+  const pop = city.population == null ? "" : popShort(city.population); // a town without an official figure: name only
   const popW = ctx.measureText(pop).width;
   const growth = growthOf(city);
   const chevW = growth == null ? 0 : L.chev + 3;
@@ -609,7 +609,7 @@ export function drawBanners(ctx, cam, w, state, yields, nation = state.nation) {
     const city = pinned ? sel : cities[k];
     if (!pinned) {
       if (city === sel) continue; // already placed
-      if (city.population < minPop || shown >= budget) break; // cities are sorted by population
+      if ((city.size ?? city.population) < minPop || shown >= budget) break; // cities are sorted by size
     }
     if (city.cell == null) continue;
     const [sx, sy] = cam.toScreen(grid.cx(city.cell), grid.cy(city.cell));

@@ -22,7 +22,7 @@ export function initSearch(opts) {
 
   const entries = [];
   for (const c of opts.cities || []) {
-    entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm(c.full), pop: c.population || 0,
+    entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm(c.full), pop: c.size || c.population || 0,
       sub: c.full || "", label: c.name });
   }
   (opts.states || []).forEach((s, index) => {

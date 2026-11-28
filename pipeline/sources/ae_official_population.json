@@ -1,0 +1,78 @@
+{
+  "read": "2026-11-28",
+  "note": "Newest official population figures for the UAE, its emirates and named places, one table per publisher. Abu Dhabi comes from ae_scad_population. Umm Al Quwain has no published figure after the 2005 federal census. kind: count (census or register count) or estimate (an official estimate).",
+  "tables": {
+    "fcsc_uae_2025.json": {
+      "publisher": "Federal Competitiveness and Statistics Centre (FCSC)",
+      "page": "https://uaestat.fcsc.gov.ae/en",
+      "also": ["https://www.emirates247.com/uae/uae-population-jumps-nearly-30-to-more-than-12-million-in-five-years/7808",
+               "https://www.gulftoday.ae/news/2026/11/15/uae-population-crosses-12m-in-2025-records-7-increase-from-2024"],
+      "published": "2026-11-15",
+      "source_note": "UAE.Stat holds the 2025 population estimates; the exact figures were read from the press reports of the release, because UAE.Stat and fcsc.gov.ae refuse automated requests",
+      "national": {"population": 12063953, "year": 2025, "date": "2025-12-31", "kind": "count", "population_2024": 11294243, "population_2020": 9289297}
+    },
+    "ddse_dubai_2025.json": {
+      "publisher": "Dubai Data and Statistics Establishment (Digital Dubai)",
+      "page": "https://www.digitaldubai.ae/newsroom/news/dubai-digital-dubai%27s-population-tops-4.580-million-by-the-end-of-2025-recording-7.5-growth",
+      "also": ["https://gulfnews.com/uae/dubai-population-rises-by-226885-since-start-of-2026-1.500692623",
+               "https://www.dsc.gov.ae/Publication/Population%20Bulletin%20Emirate%20of%20Dubai%20-%202024.pdf"],
+      "published": "2026-07-30",
+      "source_note": "The release gives 4.580 million and growth of 7.5%; the exact 4,580,300 is from the press report of it. Hatta (community 891) is from the Population Bulletin 2024, which refuses automated requests; the figure was read by the reviewer of this table",
+      "emirates": {"02": {"population": 4580300, "year": 2025, "date": "2025-12-31", "kind": "count", "growth_2025": 0.075}},
+      "places": {
+        "Dubai": {"population": 4580300, "year": 2025, "area": "emirate", "kind": "count"},
+        "Hatta": {"population": 13023, "year": 2024, "area": "community", "kind": "count", "part_of": "Dubai"}
+      },
+      "later": {"population": 4807185, "date": "2026-09-28", "note": "live count of the Dubai Population Now system; not used, so that every emirate shows a year-end or census figure"}
+    },
+    "dscd_sharjah_census_2025.json": {
+      "publisher": "Department of Statistics and Community Development, Sharjah (DSCD)",
+      "page": "https://sgmb.ae/en/news/%D9%85%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%B3%D8%B9%D9%88%D8%AF-%D8%A7%D9%84%D9%82%D8%A7%D8%B3%D9%85%D9%8A-%D9%8A%D8%B4%D9%87%D8%AF-%D8%AD%D9%81%D9%84-%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%82%D8%A9-2025-24-06-2026-11-32",
+      "also": ["https://sharjah24.ae/en/Articles/2026/06/24/aa11",
+               "https://www.wam.ae/en/article/c0vxk1q-mohammed-bin-saud-attends-sharjah-census-2025"],
+      "published": "2026-06-24",
+      "source_note": "Sharjah Census 2025 results as announced by DSCD (Sharjah Government Media Bureau). The nine cities and areas add up to 2,135,789, 99 fewer than the published total",
+      "emirates": {"03": {"population": 2135888, "year": 2025, "date": "2025", "kind": "count"}},
+      "places": {
+        "Sharjah": {"population": 1899202, "year": 2025, "area": "city", "kind": "count"},
+        "Khor Fakkan": {"population": 61936, "year": 2025, "area": "city", "kind": "count"},
+        "Kalba": {"population": 59401, "year": 2025, "area": "city", "kind": "count"},
+        "Al Dhaid": {"population": 39295, "year": 2025, "area": "city", "kind": "count"},
+        "Al Hamriyah": {"population": 22354, "year": 2025, "area": "city", "kind": "count"},
+        "Al Madam": {"population": 21230, "year": 2025, "area": "city", "kind": "count"},
+        "Dibba Al Hisn": {"population": 16116, "year": 2025, "area": "city", "kind": "count"},
+        "Al Bataeh": {"population": 9077, "year": 2025, "area": "city", "kind": "count", "osm": "Al Batayih"},
+        "Mleiha": {"population": 7178, "year": 2025, "area": "city", "kind": "count", "osm": "Milehah"}
+      },
+      "complete": true
+    },
+    "scc_ajman_2024.json": {
+      "publisher": "Ajman Statistics and Competitiveness Centre (SCC)",
+      "page": "https://scc.ajman.ae/sites/default/files/publications/book/%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9%20%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B9%D8%AC%D9%85%D8%A7%D9%862025%2020-8-2025.pdf",
+      "published": "2025-08-20",
+      "source_note": "General Indicators of the Emirate of Ajman 2025: population estimate 2024 (supersedes 582,852 in the June 2025 booklet). The SCC site refuses connections from this network; the figure was read by the reviewer of this table. The same office projects 591,573 for 2025 (not used: a projection)",
+      "emirates": {"04": {"population": 583105, "year": 2024, "date": "2024", "kind": "estimate"}},
+      "places": {"Ajman": {"population": 583105, "year": 2024, "area": "emirate", "kind": "estimate"}}
+    },
+    "fsc_fujairah_2025.json": {
+      "publisher": "Fujairah Statistics Centre",
+      "page": "https://www.fscfuj.gov.ae/WebsiteFiles/Reports/1076/Chapter1PopulationandVitalStatistics.pdf",
+      "also": ["https://gulfnews.com/uae/fujairah-population-reaches-328495-gdp-rises-to-dh326-billion-1.500538322"],
+      "published": "2026-05-07",
+      "source_note": "Statistical book 2025, table 1-1: mid-year population estimates by area, 2025",
+      "emirates": {"07": {"population": 328495, "year": 2025, "date": "2025-06-30", "kind": "estimate", "population_2024": 314829}},
+      "places": {
+        "Fujairah": {"population": 121538, "year": 2025, "area": "city", "kind": "estimate"},
+        "Dibba Al Fujairah": {"population": 52431, "year": 2025, "area": "city", "kind": "estimate"}
+      },
+      "other_areas": {"Fujairah Countryside": 113920, "Dibba Countryside": 40606}
+    },
+    "rakcs_rak_2023.json": {
+      "publisher": "Ras Al Khaimah Statistics Center",
+      "page": "https://css.rak.ae/wp-content/uploads/2026/10/Rak_in_Figures_2025.pdf",
+      "published": "2026-10",
+      "source_note": "RAK in Figures 2025, page 8: total population of Ras Al Khaimah 394 thousand, 2023 (census 2023); published in thousands",
+      "emirates": {"06": {"population": 394000, "year": 2023, "date": "2023", "kind": "count"}}
+    }
+  }
+}

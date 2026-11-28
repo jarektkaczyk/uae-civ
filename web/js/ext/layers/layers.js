@@ -194,7 +194,7 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     const floor = o.Rpx < 40 ? 1e5 : o.Rpx < 70 ? 4e4 : 0;
     const pad = 2 * m.w.grid.R;
     for (const [cell, city] of m.w.cityByCell) {
-      if (!(city.population >= floor)) continue;
+      if (!((city.size ?? city.population) >= floor)) continue;
       const x = m.w.grid.cx(cell), y = m.w.grid.cy(cell);
       if (x < vp.x0 - pad || x > vp.x1 + pad || y < vp.y0 - pad || y > vp.y1 + pad) continue;
       const [sx, sy] = o.toScreen(x, y);

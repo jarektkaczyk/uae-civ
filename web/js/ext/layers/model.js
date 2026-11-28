@@ -189,7 +189,7 @@ function blockedCells(w) {
   const out = new Set(w.cityByCell.keys());
   try { for (const c of metroSpill(w).keys()) out.add(c); } catch { /* no spill art: city tiles only */ }
   for (const [cell, city] of w.cityByCell) {
-    if (!(city.population >= BANNER_POP)) continue;
+    if (!((city.size ?? city.population) >= BANNER_POP)) continue;
     for (const d of [4, 5]) {
       const j = w.grid.neighbour(cell, d);
       if (j >= 0) out.add(j);

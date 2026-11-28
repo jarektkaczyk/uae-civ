@@ -47,9 +47,12 @@ import { COVER } from "../../terrain.js";
 import { lodFor } from "./lod.js";
 import { rng } from "./sprites.js";
 
+// Drawing size: `size` (the official figure, else a model estimate that is never shown), else the population.
+const sizeOf = (city) => city.size ?? city.population ?? 0;
+
 /** Cities draw as a dot (on top of the terrain) rather than a full tile when hexes are small. */
 export const cityIsDot = (city, Rpx) =>
-  Rpx < 9 || (Rpx < 18 && city.population < 6e4) || (Rpx < 26 && city.population < 2.5e4);
+  Rpx < 9 || (Rpx < 18 && sizeOf(city) < 6e4) || (Rpx < 26 && sizeOf(city) < 2.5e4);
 
 // --- metro spill ----------------------------------------------------------------------------------------------
 const SPILL_MIN_POP = 2e5;
@@ -62,7 +65,7 @@ export function metroSpill(w) {
   out = new Map();
   const { grid } = w, dev = w.pct?.developed;
   for (const [cell, city] of w.cityByCell) {
-    if (!(city.population >= SPILL_MIN_POP)) continue;
+    if (!(sizeOf(city) >= SPILL_MIN_POP)) continue;
     // The built-up hexes (GHSL, in cities.json "urban", most built first); without them the neighbours that WorldCover calls built-up.
     const cand = [];
     if (Array.isArray(city.urban)) {
@@ -75,7 +78,7 @@ export function metroSpill(w) {
       }
     }
     cand.sort((a, b) => b[1] - a[1]);
-    const n = city.population >= 1.5e6 ? 80 : city.population >= 6e5 ? 30 : 6;
+    const n = sizeOf(city) >= 1.5e6 ? 80 : sizeOf(city) >= 6e5 ? 30 : 6;
     cand.slice(0, n).forEach(([j], k) => {
       out.set(j, { id: `spill-${j}`, name: city.name, capital: false, of: city, population: k < n / 3 ? 3e5 : 1.6e5 });
     });
@@ -85,7 +88,7 @@ export function metroSpill(w) {
 }
 
 /** Zoomed far out only the big cities show at all. */
-export const cityTileVisible = (city, Rpx) => !(Rpx < 9 && city.population < (Rpx < 6 ? 3e5 : 6e4));
+export const cityTileVisible = (city, Rpx) => !(Rpx < 9 && sizeOf(city) < (Rpx < 6 ? 3e5 : 6e4));
 
 // --- size classes --------------------------------------------------------------------------------------------------
 //   extent   how far (hex apothem = 1) the paved pad reaches
@@ -1039,7 +1042,7 @@ function capitolItems(p, C) {
 // --- painting a whole tile ---------------------------------------------------------------------------------------
 
 function paintTile(g, city, R, Rpx, dev, detail, col, seed, capital) {
-  const cls = cityClass(city.population);
+  const cls = cityClass(sizeOf(city));
   const sCss = Rpx / R;
   const p = new Painter(g, R, sCss, dev, detail, col);
   const prof = profileOf(city);
@@ -1791,7 +1794,7 @@ export function drawCityTile(ctx, city, x, y, R, opts = {}) {
   const seed = opts.seed ?? city.cell ?? 0;
   const col = stateColor;
   if (cityIsDot(city, Rpx)) {
-    drawCityDot(ctx, x, y, R, { Rpx, s, stateColor: col, capital: isCapital(city), population: city.population });
+    drawCityDot(ctx, x, y, R, { Rpx, s, stateColor: col, capital: isCapital(city), population: sizeOf(city) });
     return;
   }
   const lod = opts.lod ?? lodFor(Rpx);
@@ -1817,7 +1820,7 @@ export function drawCityTile(ctx, city, x, y, R, opts = {}) {
   const kS = isBig ? kDev : kB;
   let sp = null;
   if (flat && R * kS <= MAX_BIG_RPX) {
-    const key = `${seed}|${cityClass(city.population).id}|${col.join(",")}|${capital ? 1 : 0}|${RpxB.toFixed(3)}|${detail}|${kS.toFixed(4)}|${R}`;
+    const key = `${seed}|${cityClass(sizeOf(city)).id}|${col.join(",")}|${capital ? 1 : 0}|${RpxB.toFixed(3)}|${detail}|${kS.toFixed(4)}|${R}`;
     const paint = (g, k) => paintTile(g, city, R, RpxB, k, detail, col, seed, capital);
     sp = isBig ? getSprite(bigSpriteCache, key, kS, R, paint, BIG_KEEP_MS) : getSprite(spriteCache, key, kS, R, paint);
   }

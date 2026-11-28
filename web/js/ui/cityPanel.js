@@ -4,6 +4,13 @@ import { t } from "../i18n.js";
 import { isCapital } from "../world.js";
 import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPanel, hidePanel } from "./infoPanel.js";
 
+// What the figure of a town covers (cities.json `area`): Dubai and Ajman show their emirate, Abu Dhabi and Al Ain
+// their region of Abu Dhabi emirate.
+const AREA_LABEL = {
+  emirate: () => t("Emirate"), region: () => t("Region"), district: () => t("District"), community: () => t("Community"),
+  city: () => t("City"), town: () => t("Town"),
+};
+
 /**
  * ctx: {w, nation, onClose, onPedia, onState(stateIndex)}
  */
@@ -27,7 +34,7 @@ export function openCityPanel(city, ctx) {
     kind: "city",
     stripe: col,
     title: city.name,
-    kindLabel: city.kind === "city" ? t("City") : t("Town"),
+    kindLabel: AREA_LABEL[city.area]?.() ?? (city.kind === "city" ? t("City") : t("Town")),
     titleHtml: `${isCapital(city) ? `<span class="cap" title="${esc(t("Capital of the UAE"))}">\u2605</span> ` : ""}${esc(city.name)}`,
     sub: `${esc(city.full || "")}${states ? `<div class="chips">${states}</div>` : ""}`,
     headExtra: popLine(city, growth),

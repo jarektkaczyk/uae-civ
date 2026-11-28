@@ -36,17 +36,31 @@ have length `grid.cols * grid.rows`, index `row * cols + col`, pointy-top odd-r 
 
 ## cities.json
 
-Towns sorted by residents (WorldPop 2025 estimate over the hexes nearest the town in its emirate, within 40 km of a city or 12 km
-of a town). Each: `id` (slug), `community` (= id), `name`, `name_ar`, `full`, `states [abbr]`, `kind city | town`, `population`,
-`population_estimated true`, `growth` and `growth_years [2015, 2025]`, `pop_series {2015, 2020, 2025}`, `x`, `y`, `cell`, `footprint`
-(hexes with residents or buildings), `urban` (hexes with 2% built-up surface or 4,000 residents, most built first; the page draws
+Towns sorted by `size`. Each: `id` (slug), `community` (= id), `name`, `name_ar`, `full`, `states [abbr]`, `kind city | town`,
+`area` (what the figure covers: emirate | region | city | district | community | town), `part_of` (parent area of a district
+or community, else null), `size` (drawing and order only, never shown), `population` (official figure or null),
+`population_year`, `population_kind` (count | estimate: an official estimate), `population_estimated` (false, or null without
+a figure), `growth` and `growth_years` (null), `pop_series {year: residents}` or null, `x`, `y`, `cell`, `footprint` (hexes
+with residents or buildings), `urban` (hexes with 2% built-up surface or 4,000 residents, most built first; the page draws
 them as city tiles), `ranks {population, growth}`, `peers`. Economic fields (`yields`, `jobs`, wage, GDP) are empty or null.
+
+Population (pipeline/build/places.py, official.py): official figures only (`ae_official_population`, `ae_scad_population`):
+the nine cities and areas of the Sharjah Census 2025, Fujairah City and Dibba Al Fujairah (Fujairah Statistics Centre
+estimates), Hatta (Digital Dubai, part of Dubai), the SCAD 2024 districts matched by name within their region (part of the
+region), Dubai and Ajman as their whole emirate, Abu Dhabi and Al Ain as their SCAD region. Any other town is shown by name
+only (`population` null) when the WorldPop 2025 estimate over its hexes (within 40 km of a city or 12 km of a town) reaches
+6,000; `size` is then that estimate, capped at 20,000 for a town.
 
 ## states.json, nation.json
 
-`states.json`: the 7 emirates in `world.json` order: `fips`, `abbr`, `name`, `name_ar`, `population`, `growth`, `pop_series`, `ranks`,
-`label {x, y, angle, size}`, `capitals [{community, name, role}]`, `cells`, `land` (cover shares 0..1). `nation.json`: `year`,
-`vintage`, `nation {population, growth, pop_series}`, `yields: []`, `industries: {}`.
+`states.json`: the 7 emirates in `world.json` order: `fips`, `abbr`, `name`, `name_ar`, `population`, `population_year`,
+`population_kind` (count | estimate | model), `population_estimated`, `growth`, `growth_years`, `pop_series`, `ranks`,
+`label {x, y, angle, size}`, `capitals [{community, name, role}]`, `cells`, `land` (cover shares 0..1). An emirate's
+population is its statistics office's newest figure (Abu Dhabi: the sum of the three SCAD regions; Ras Al Khaimah: census
+2023, in thousands); Umm Al Quwain has none and shows the WorldPop 2025 estimate (`model`). `nation.json`: `year`, `vintage`,
+`population_date`, `nation {population, population_year, population_kind, growth, growth_years, pop_series}` (FCSC, end of
+2025), `yields: []`, `industries: {}`. Growth has one window, 2024 to 2025: the UAE, Dubai and Fujairah; null elsewhere.
+The emirates do not add up to the national total (different years, one model estimate).
 
 ## lenses.json
 
@@ -59,7 +73,7 @@ legend caveat. `source` is a source id of `sources.json`. Domains are the 2nd to
 
 `fields` (one per column: `key`, `label`, `format`, `unit`, `higher_is`, `source`, `description`), `columns` (the same keys in
 order: geoid, name, type, district (the emirate name), state, population, area_km2, density, built_share, built_growth, cbsa, cell),
-`rows` in `world.json` `counties` order.
+`rows` in `world.json` `counties` order. `population` and `density` are WorldPop 2025 estimates, labelled as such.
 
 ## infrastructure.json
 

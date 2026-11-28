@@ -313,11 +313,15 @@ def check_cities(r: Report, cities, ctx: dict | None, yield_keys=YIELD_KEYS) -> 
     bad_id = [c.get("id") for c in cities if not (isinstance(c.get("id"), str) and c["id"])]
     if bad_id:
         r.fail(f"cities.json: ids must be non-empty strings: {_sample(bad_id)}")
+    # A town without an official figure has population null; `size` (drawing only) orders the list.
     pops = [c.get("population") for c in cities]
-    if any(not is_num(p) or p <= 0 for p in pops):
-        r.fail("cities.json: every city needs a positive population")
-    elif pops != sorted(pops, reverse=True):
-        r.fail("cities.json: not sorted by population, descending")
+    sizes = [c.get("size", c.get("population")) for c in cities]
+    if any(p is not None and (not is_num(p) or p <= 0) for p in pops):
+        r.fail("cities.json: a city population must be positive or null")
+    elif any(not is_num(v) or v <= 0 for v in sizes):
+        r.fail("cities.json: every city needs a positive size (or population)")
+    elif sizes != sorted(sizes, reverse=True):
+        r.fail("cities.json: not sorted by size, descending")
     capitals = [c.get("name") for c in cities if c.get("capital") is True]
     if len(capitals) != 1:
         r.warn(f"cities.json: expected exactly one capital (Abu Dhabi), found {capitals}")

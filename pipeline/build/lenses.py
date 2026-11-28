@@ -3,6 +3,9 @@
 Most lenses are gridded data summed or averaged per hex (WorldPop, GHSL, VIIRS-like night lights, ERA5-Land,
 WorldCover, OpenStreetMap). Two lenses use official figures per Abu Dhabi region (SCAD). One lens averages the
 residents per km2 of the communities and districts under a hex's 7 sample points.
+
+A community's, district's or region's residents in counties.json are the WorldPop 2025 estimate, marked as an estimate:
+no open official figure exists per OpenStreetMap boundary.
 """
 
 from __future__ import annotations
@@ -132,8 +135,8 @@ def build() -> None:
     add("community_density", "people", "Residents per km2 by community", "people per km2", "int", "log", "plum", cd_hex, "ae_osm",
         "Modelled residents of 2025 divided by the area of the community (Dubai) or district (Abu Dhabi, Sharjah and other "
         "cities) under the hex's sample points.", short="Density by community",
-        method="Communities and districts are OpenStreetMap boundaries; residents are a WorldPop estimate. Blank where no "
-             "community or district is mapped.")
+        method="Communities and districts are OpenStreetMap boundaries; residents are a WorldPop estimate for 2025. Blank "
+             "where no community or district is mapped.")
 
     # --- built environment ------------------------------------------------------------------------------------------
     b20, b00 = built["2020"], built["2000"]
@@ -255,12 +258,14 @@ def build() -> None:
     fields = [
         tf("geoid", "Code"), tf("name", "Name"), tf("type", "Kind", desc="Community (Dubai), district (Abu Dhabi, Sharjah and other cities) or region (Abu Dhabi emirate)."),
         tf("district", "Emirate"), tf("state", "Emirate code"),
-        {"key": "population", "label": "Residents", "format": "int", "unit": "people", "higher_is": "neutral", "source": "ae_pop_worldpop",
-         "description": "Residents inside the boundary.", "level": "gmina", "group": "people"},
+        {"key": "population", "label": "Residents, estimate 2025", "format": "int", "unit": "people", "higher_is": "neutral",
+         "source": "ae_pop_worldpop", "description": "Estimated residents inside the boundary in 2025 (WorldPop model).",
+         "level": "gmina", "group": "people"},
         {"key": "area_km2", "label": "Area", "format": "km2", "unit": "km2", "higher_is": "neutral", "source": "ae_osm",
          "description": "Area of the boundary.", "level": "gmina", "group": "people"},
-        {"key": "density", "label": "Residents per km2", "format": "int", "unit": "people per km2", "higher_is": "neutral",
-         "source": "ae_pop_worldpop", "description": "Residents per km2 of the boundary.", "level": "gmina", "group": "people"},
+        {"key": "density", "label": "Residents per km2, estimate 2025", "format": "int", "unit": "people per km2", "higher_is": "neutral",
+         "source": "ae_pop_worldpop", "description": "Estimated residents per km2 of the boundary in 2025 (WorldPop model).",
+         "level": "gmina", "group": "people"},
         {"key": "built_share", "label": "Built-up surface 2020", "format": "pct", "unit": "share of area", "higher_is": "neutral",
          "source": "ae_ghsl_built", "description": "Building footprint area in 2020 as a share of the boundary's area.", "level": "gmina",
          "group": "built"},

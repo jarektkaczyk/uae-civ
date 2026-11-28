@@ -133,8 +133,8 @@ export function buildData(app) {
     towns: t("Registered unemployment rate ({year}). Published per district; a town shows its district.", unempYear),
   };
   const econFields = (lv) => [
-    F("population", t("Population"), "int", { unit: t("people"), source: "ae_pop_worldpop", group: t("People"), lens: "density", description: t("Residents in {year}.", { year: String(nation.year || 2025) }) }),
-    F("growth", t("Change {years}", { years: growthYears }), "signed", { unit: t("population change"), source: "ae_pop_worldpop", group: t("People"), lens: "growth", description: t("Population change {years} on today's borders.", { years: growthYears }) }),
+    F("population", t("Population"), "int", { unit: t("people"), source: "ae_official_population", group: t("People"), lens: "density", description: t("Residents: the newest official figure. Umm Al Quwain: a model estimate. Blank for a town without a published figure.") }),
+    F("growth", t("Change {years}", { years: growthYears }), "signed", { unit: t("population change"), source: "ae_official_population", group: t("People"), lens: "growth", description: t("Official population change {years}, where both years are published.", { years: growthYears }) }),
     ...yieldsWorkers.map((y) => F(`y_${y.key}`, t("{label} workers", { label: t(y.label) }), "int", { unit: t("workers"), source: "pl_stats_labour", group: t("Yields"), description: t(y.description) })),
   ];
   const econValues = (o) => ({

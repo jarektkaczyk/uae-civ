@@ -34,7 +34,7 @@ export function openStatePanel(idx, ctx) {
           const multi = (c.states || []).length > 1 ? `<span class="muted"> \u00b7 ${esc(c.states.join("\u2013"))}</span>` : "";
           return `<button class="city-row" data-city="${esc(c.id)}" title="${esc(c.full || c.name)}">
             <span class="cr-name">${isCapital(c) ? "\u2605 " : ""}${esc(c.name)}${multi}</span>
-            <span class="cr-pop">${popShort(c.population)}</span><span class="cr-go" aria-hidden="true">\u203a</span></button>`;
+            <span class="cr-pop">${c.population == null ? "" : popShort(c.population)}</span><span class="cr-go" aria-hidden="true">\u203a</span></button>`;
         })
         .join("")}</div>`
     : `<p class="muted">${esc(t("No towns in this emirate's data."))}</p>`;

@@ -101,9 +101,32 @@ export function growthSpan(o, n = null) {
 
 // The count stays bold: the plural text keeps its {n} and the number goes in after escaping.
 const boldCount = (text, v) => esc(text).replace("{n}", `<b>${int(v)}</b>`);
-export const popLine = (o, extra = "") =>
-  `<div class="cp-pop">${icon("pop", "\u{1f465}", { size: 16 })} ${boldCount(t.plural(o.population, { one: "{n} person", other: "{n} people" }, { n: "{n}" }), o.population)}${
+// A model estimate (population_estimated) reads "About 153,000 people", rounded to three significant figures.
+const roughly = (v) => {
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(Math.abs(v))) - 2);
+  return Math.round(v / step) * step;
+};
+const POP_FORMS = {
+  count: { one: "{n} person", other: "{n} people" },
+  countYear: { one: "{n} person in {year}", other: "{n} people in {year}" },
+  about: { one: "About {n} person", other: "About {n} people" },
+  aboutYear: { one: "About {n} person in {year}", other: "About {n} people in {year}" },
+};
+// Residents with the year of the figure (population_year), "official estimate" for an office's estimate
+// (population_kind), and the parent area of a district or community (part_of). No line without a figure.
+export const popLine = (o, extra = "") => {
+  if (!Number.isFinite(o.population)) return extra ? `<div class="cp-pop">${extra.replace(/^ \u00b7 /, "")}</div>` : "";
+  const est = o.population_estimated === true && o.population > 0;
+  const v = est ? roughly(o.population) : o.population;
+  const year = Number.isInteger(o.population_year) ? String(o.population_year) : null;
+  const forms = POP_FORMS[(est ? "about" : "count") + (year ? "Year" : "")];
+  const notes = [
+    o.population_kind === "estimate" ? t("official estimate") : "",
+    o.part_of ? t("part of {area}", { area: o.part_of }) : "",
+  ].filter(Boolean).map((x) => `, ${esc(x)}`).join("");
+  return `<div class="cp-pop">${icon("pop", "\u{1f465}", { size: 16 })} ${boldCount(t.plural(v, forms, { n: "{n}", year }), v)}${notes}${
     o.employed != null ? ` \u00b7 ${esc(t.plural(o.employed, { one: "{n} worker", other: "{n} workers" }))}` : ""}${extra}</div>`;
+};
 
 /**
  * Fill and show the panel.

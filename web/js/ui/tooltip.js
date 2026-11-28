@@ -13,7 +13,7 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
   const raw = w.raw;
   const lines = [];
   const city = w.cityByCell.get(i);
-  if (city) lines.push(`<b>${esc(city.name)}</b> <span class="muted">\u00b7 ${esc(t("{pop} people", { pop: popShort(city.population) }))}</span>`);
+  if (city) lines.push(`<b>${esc(city.name)}</b>${city.population == null ? "" : ` <span class="muted">\u00b7 ${esc(t("{pop} people", { pop: popShort(city.population) }))}</span>`}`);
 
   const wt = w.water[i];
   if (wt) {
