@@ -315,6 +315,35 @@ class Plants(unittest.TestCase):
         self.assertEqual(len(energy.merge([("energy_gem", [g]), ("energy_osm", [o])])), 1)
         self.assertEqual(len(energy.merge([("energy_gem", [g]), ("energy_osm", [{**o, "mw": 100.0}])])), 2)
 
+    def test_numbered_plants_that_share_an_alias_stay_apart(self):
+        # An alias of several plants is the identity of none, so numbered neighbours do not merge through it.
+        def gem(i, name, alias, mw, lat):
+            return {"id": f"gem:{i}", "tech": "biomass", "name": name, "aliases": [alias], "mw": mw, "start": None, "status": "operating", "lat": lat, "lon": 101.5}
+        a = gem(1, "National Power Plant 5 power station", "304-Ip", 37.0, 13.90)
+        b = gem(2, "National Power Plant 6 power station", "304-Ip", 37.0, 13.91)
+        self.assertEqual(len(energy.merge([("energy_gem", [a, b])])), 2)
+        # The same alias on records of two sources does not join their numbered plants either.
+        o1 = {"id": "osm:1", "tech": "gas", "name": "Amata B.Grimm Power Plant 1 & 2", "aliases": ["amata bgrimm power limited"], "mw": 337.0, "status": "operating", "start": None, "lat": 13.5, "lon": 101.0}
+        o2 = {"id": "osm:2", "tech": "gas", "name": "Amata B.Grimm Power Plant 3", "aliases": ["amata bgrimm power limited"], "mw": 133.0, "status": "operating", "start": None, "lat": 13.51, "lon": 101.0}
+        self.assertEqual(len(energy.merge([("energy_osm", [o1, o2])])), 2)
+        # A plant keeps its own alias as a name when no other record has it.
+        g = {"id": "gem:5", "tech": "gas", "name": "Chiang Rak Noi power station", "aliases": ["Gulf CRN power station"], "mw": 126.0, "start": 2013, "status": "operating", "lat": 14.1, "lon": 100.7}
+        o = {"id": "osm:5", "tech": "gas", "name": "Gulf CRN power station", "mw": None, "start": None, "status": "operating", "lat": 14.1, "lon": 100.7}
+        self.assertEqual(len(energy.merge([("energy_gem", [g]), ("energy_osm", [o])])), 1)
+
+    def test_alias_that_is_also_a_name_still_joins(self):
+        # Two records carry "Foo C" as an alias and one has it as its name: it is one plant.
+        g = {"id": "gem:1", "tech": "gas", "name": "Foo C power plant", "aliases": ["Foo C power and desalination plant"], "mw": 2732.0, "start": 2011, "status": "operating", "lat": 25.93, "lon": 51.52}
+        o = {"id": "osm:1", "tech": "gas", "name": "Bar Power Station", "aliases": ["Foo 'C' Power Plant"], "mw": 2730.0, "start": None, "status": "operating", "lat": 25.937, "lon": 51.522}
+        self.assertEqual(len(energy.merge([("energy_gem", [g]), ("energy_osm", [o])])), 1)
+
+    def test_alias_without_numbers_takes_the_numbers_of_the_name(self):
+        p = {"name": "Amata B.Grimm Power Plant 4 & 5", "aliases": ["amata bgrimm power limited"]}
+        q = {"name": "Amata B.Grimm Power Plant 1 & 2", "aliases": ["amata bgrimm power limited"]}
+        self.assertEqual(energy.name_match(p, q), 0.0)
+        # An alias that is a plant's real name still joins it.
+        self.assertEqual(energy.name_match({"name": "Foo 2", "aliases": ["Bar"]}, {"name": "Bar 2"}), 1.0)
+
     def test_brackets_alias_only_plant_names(self):
         self.assertTrue(energy.alias_ok("AnKroet"))
         for frag in ("100MWp", "Phase 1", "g\u1ea7n b\u1edd", "h\u1ed3", "AC Energy"):
