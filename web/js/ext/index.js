@@ -6,8 +6,8 @@
 // motion/: the shared clock for animated layers (app.motion) and the Animations panel in the lens dock; it installs
 // first so the others can register on it.
 // timeline/: population years on the motion clock (the Population over time animation).
-// 
-const MODULES = ["./credit/index.js", "./motion/index.js", "./advisors/index.js", "./layers/index.js", "./timeline/index.js"];
+// energy/: power plants by year (motion layer and card), operating plants as markers (docs/ENERGY_PORT.md).
+const MODULES = ["./credit/index.js", "./motion/index.js", "./advisors/index.js", "./layers/index.js", "./timeline/index.js", "./energy/index.js"];
 
 export async function installExtensions(app, list = MODULES) {
   const loads = list.map((spec) => import(spec).then((m) => ({ m }), (err) => ({ err })));

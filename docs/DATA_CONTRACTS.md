@@ -70,9 +70,20 @@ Traffic figures are null: no open official figure covers every port and airport.
 
 ## resources.json, wonders.json
 
-`resources.json`: `types` (nuclear, solar, gas_plant, desalination), `items` (name, value in MW or null, operator, cell, state),
+`resources.json`: `types` (desalination only: power plants are in `energy.json`), `items` (name, value null, operator, cell, state),
 `summary`, `rules`. `wonders.json`: `rules` and `wonders` with `kind` unesco | natural | landmark | sacred (a place of worship, drawn
 as a quiet mosque marker), `ref` (the page the fact comes from), `x`, `y`, `cell`.
+
+## energy.json
+
+Power plants and the national electricity series (the energy module; docs/ENERGY_PORT.md in the private repo has the matching
+rules). `version`, `iso3`, `techs` (solar, wind, hydro, coal, gas, oil, nuclear, biomass, other), `years` (first plant start year to
+the newest year), `srcs` (plant sources in priority order), `sources` (source ids for the Almanac), `vintage`, `coverage`
+(yearly: Ember has no monthly series for the UAE), `rules`, `national`, `recent` (null here) and `units` (operating MW per
+emirate code, by technology). `plants.rows` are `[x, y, tech, mw, start, end, operating, src, name, cell, tz]`: map km, a `techs`
+index, MW or null, start and end years or null, 1 or 0, an index into `srcs`, name or null, the land hex, and 1 for a solar plant
+with a TransitionZero ID (CC BY-NC 4.0). Rows are sorted by MW, largest first. The two energy lenses (`energy_capacity`,
+`energy_solar_wind`) hold one value per hex like the other lenses.
 
 ## timeline.json
 

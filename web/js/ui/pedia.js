@@ -76,7 +76,7 @@ export function initPedia(data) {
     },
     Lenses: () => `
       ${h2("layers", "\u25a4", t("Lenses"))}
-      <p>${esc(t("Lenses recolour the map by one measure, built from community data. Each hex is sampled at 7 points. A community covering some of them is assumed to cover that share of the hex, and the hex shows the average of its communities weighted by their residents. Small communities that no sample hits are added to the hex under their centre. A measure that GUS, PKW or the Church publish only per district, emirate or diocese gives every community its area's value: the legend says so."))}</p>
+      <p>${esc(t("Lenses recolour the map by one measure, built from community data. Each hex is sampled at 7 points. A community covering some of them is assumed to cover that share of the hex, and the hex shows the average of its communities weighted by their residents. Small communities that no sample hits are added to the hex under their centre. A measure published only per emirate gives every community its emirate's value: the legend says so."))}</p>
       <p>${esc(t("The legend shows how many hexes fall at each value. Hover or drag on it to show only that range on the map."))}</p>
       ${(data.lenses.groups || [{ id: null, name: "" }]).map((g) => {
         const ls = data.lenses.lenses.filter((l) => !g.id || l.group === g.id);

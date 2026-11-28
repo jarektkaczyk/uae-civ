@@ -10,9 +10,9 @@ A visualizer (not a game) that draws the **real** United Arab Emirates, the Civ 
 
 - **The map.** 4,371 land hexes: the Gulf coast with its islands and reclaimed land, the Hajar mountains, the Liwa dunes and the Empty Quarter edge, oases, mangroves and the cities.
 - **Towns.** 75 towns and cities in 7 emirates, with 462 communities and districts. Residents are estimates (WorldPop), because no open official count exists per town.
-- **Lenses.** 21 lenses in six groups: people (density, change 2015 to 2025, density by community), built-up land (surface, growth, land cover, main roads), light (night lights and their growth), land (farmland, palms, desert scrub, mangroves, elevation, distance to the sea, protected land), climate (days at 45 C or above, summer highs, rainfall) and official (Abu Dhabi emirate density and growth from SCAD).
-- **Layers.** Roads, railways (with the Dubai Metro and tram), ports and airports, and heritage, plus 29 resource items such as power and desalination plants and solar parks. The 23 heritage sites follow published rules (UNESCO properties, parks, record landmarks, museums, mosques).
-- **Animations.** Population from 2015 to 2025.
+- **Lenses.** 23 lenses in seven groups: people (density, change 2015 to 2025, density by community), built-up land (surface, growth, land cover, main roads), light (night lights and their growth), land (farmland, palms, desert scrub, mangroves, elevation, distance to the sea, protected land), climate (days at 45 C or above, summer highs, rainfall) official (Abu Dhabi emirate density and growth from SCAD) and energy (power capacity and solar and wind capacity per emirate).
+- **Layers.** Roads, railways (with the Dubai Metro and tram), ports and airports, and heritage, plus desalination plants and every operating power plant (Barakah, the solar parks, the gas plants) from the Global Integrated Power Tracker, OpenStreetMap and WRI. The 23 heritage sites follow published rules (UNESCO properties, parks, record landmarks, museums, mosques).
+- **Animations.** Population from 2015 to 2025, and power plants by the year they started, with the national electricity mix (Ember).
 - **Advisors.** Chief Engineer, Surveyor, Curator and a Cartographer that turns any column into a table and a chart linked to the map.
 
 ## Quick start
@@ -36,7 +36,7 @@ The pipeline is standard-library Python. Sources live in `pipeline/sources/`, bu
 
 ## Data sources
 
-12 public sources, none needing an API key. The Almanac (Sources page) and `web/data/sources.json` give each one's publisher, licence, vintage and files. Main publishers:
+17 public sources. The Global Integrated Power Tracker file comes from a form on the publisher's site; the pipeline never fetches it. The rest need no key. The Almanac (Sources page) and `web/data/sources.json` give each one's publisher, licence, vintage and files. Main publishers:
 
 | Publisher | Used for |
 |---|---|
@@ -47,6 +47,7 @@ The pipeline is standard-library Python. Sources live in `pipeline/sources/`, bu
 | NASA POWER | Heat and rainfall |
 | Harvard Dataverse (extended VIIRS-like series) | Night lights |
 | UNESCO, Wikipedia coordinates | Heritage and landmark sites |
+| Global Energy Monitor, Ember, WRI, TransitionZero | Power plants, capacity and the electricity mix |
 
 ## Reading the map honestly
 

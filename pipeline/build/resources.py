@@ -1,4 +1,9 @@
-"""Power plants and desalination plants of the UAE (resources.json), from OpenStreetMap."""
+"""Desalination plants of the UAE (resources.json), from OpenStreetMap.
+
+Power plants are not here: build/energy.py draws them once, from Global Energy Monitor, OpenStreetMap and WRI
+(web/data/energy.json). A combined power and water plant is one desalination site here and one power plant there; the
+site carries no MW, so its capacity is counted once.
+"""
 
 from __future__ import annotations
 
@@ -9,14 +14,11 @@ from collections import defaultdict
 from pathlib import Path
 
 from ..core.store import load_interim, load_interim_payload, write_web
-from ..sources._osm import parse_mw
 from .infrastructure import Locator
 
 REQUIRES = ["_world", "ae_osm"]
 PRODUCES = ["resources.json"]
 
-MIN_GAS_MW = 100.0
-MIN_SOLAR_MW = 50.0
 SAME_SITE_KM = 2.0  # a smaller plant of the same type this close to a larger one is a unit of it
 
 
@@ -26,14 +28,6 @@ def _type(id_, name, category, icon, emoji, color, unit, description):
 
 
 TYPES = [
-    _type("nuclear", "Nuclear power plant", "energy", "r-nuclear", "N", "#c9b73d", "MW",
-          "The Barakah plant, with its capacity as mapped in OpenStreetMap."),
-    _type("solar", "Solar power plant", "energy", "r-solar", "S", "#d9a527", "MW",
-          "Solar plants of at least 50 MW with a capacity in OpenStreetMap. Units of a larger park nearby are not "
-          "listed again."),
-    _type("gas_plant", "Gas power plant", "energy", "r-gas_plant", "G", "#c9702d", "MW",
-          "Gas power plants of at least 100 MW with a capacity in OpenStreetMap. Units of a larger plant on the "
-          "same site are not listed again."),
     _type("desalination", "Desalination plant", "energy", "r-desal", "D", "#2a8fae", "sites",
           "Desalination plants named in OpenStreetMap, standalone or combined with a power plant. OpenStreetMap "
           "does not map their water capacity, so it stays unknown."),
@@ -54,10 +48,6 @@ def clean_name(t: dict, oid: str | None = None) -> str | None:
     if n and re.search(r"[A-Za-z]", n):
         return n
     return None
-
-
-def mw_of(t: dict) -> float | None:
-    return parse_mw(t.get("plant:output:electricity") or t.get("generator:output:electricity"))
 
 
 def is_water(t: dict) -> bool:
@@ -88,34 +78,23 @@ def build() -> None:
         kind = a["kind"]
         name = clean_name(t, a["id"])
         if kind == "plant":
-            src = t.get("plant:source")
-            mw = mw_of(t)
-            if src == "nuclear":
-                tid = "nuclear"
-            elif src == "solar" and mw and mw >= MIN_SOLAR_MW:
-                tid = "solar"
-            elif src == "gas" and mw and mw >= MIN_GAS_MW:
-                tid = "gas_plant"
-            else:
-                tid = None
-            if tid and name:
-                items.append({"id": a["id"], "type": tid, "name": name, "value": round(mw, 1) if mw else None, "operator": t.get("operator"),
+            # a power plant named as a water plant is also a desalination site; the power side is in energy.json
+            if name and is_water(t):
+                items.append({"id": a["id"] + "#water", "type": "desalination", "name": name, "value": None, "operator": t.get("operator"),
                               "ref": f"https://www.openstreetmap.org/{a['id']}", "_lon": a["lon"], "_lat": a["lat"], "_km2": a["km2"],
-                              "combined_water": is_water(t) and tid == "gas_plant"})
+                              "combined_water": True})
         elif kind == "desal":
             if name:
                 items.append({"id": a["id"], "type": "desalination", "name": name, "value": None, "operator": t.get("operator"),
                               "ref": f"https://www.openstreetmap.org/{a['id']}", "_lon": a["lon"], "_lat": a["lat"], "_km2": a["km2"]})
-    items = dedupe(items)
-    # combined power and water plants also show as desalination sites
-    extra = [dict(i, id=i["id"] + "#water", type="desalination", value=None) for i in items if i.get("combined_water")]
-    items += extra
+    # standalone desalination areas first, so a combined plant on the same site is dropped as a unit of it
+    items = dedupe(sorted(items, key=lambda i: bool(i.get("combined_water"))))
     out = []
     for it in items:
         at = locator.place(it["_lon"], it["_lat"])
         if at is None:
             continue
-        detail = " - ".join(x for x in [it.get("operator"), "Power and desalination plant" if it.get("combined_water") and it["type"] == "gas_plant" else None] if x) or None
+        detail = " - ".join(x for x in [it.get("operator"), "Power and desalination plant" if it.get("combined_water") else None] if x) or None
         row = {k: v for k, v in it.items() if not k.startswith("_") and k != "combined_water"}
         out.append({**row, "status": None, "status_label": None, "status_note": None, "detail": detail, "year": None, **at})
     rank = {t["id"]: i for i, t in enumerate(TYPES)}
@@ -133,18 +112,17 @@ def build() -> None:
             if sel:
                 vals = [i["value"] for i in sel if isinstance(i.get("value"), (int, float))]
                 states[st][t["id"]] = {"count": len(sel), "value": round(sum(vals), 1) if vals and t["unit"] == "MW" else None, "unit": t["unit"]}
-    rule = ("Rule: OpenStreetMap power plants (power=plant) with a named site and a capacity tag of at least 100 MW (gas) or "
-            "50 MW (solar), plus the Barakah nuclear plant and every named desalination plant. A smaller plant within "
-            "2 km of a larger one of the same type counts as a unit of it. OpenStreetMap does not tag the commissioning "
-            "date, so the map shows no status.")
+    rule = ("Rule: every named desalination plant in OpenStreetMap, standalone or a power plant named as a water plant. "
+            "A site within 2 km of a larger one counts as a unit of it. OpenStreetMap does not map water capacity or the "
+            "commissioning date, so the map shows neither.")
     write_web("resources.json", {
         "version": 1,
-        "vintage": {"plants": payload.get("vintage"), "desalination": payload.get("vintage")},
+        "vintage": {"desalination": payload.get("vintage")},
         "sources": ["ae_osm"],
         "types": TYPES,
         "items": out,
         "summary": {"note": "Totals cover the mapped sites only, as tagged in OpenStreetMap.", "national": national, "states": dict(states)},
-        "rules": {"plants": rule},
+        "rules": {"desalination": rule},
     })
     print(f"    {len(out)} sites: " + ", ".join(f"{n} {k}" for k, n in ((t['id'], sum(1 for i in out if i['type'] == t['id'])) for t in TYPES)))
 

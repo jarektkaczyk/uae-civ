@@ -10,7 +10,7 @@ from pathlib import Path
 
 from pipeline.build import infrastructure, lenses, places, resources, world
 from pipeline.core.hexgrid import HexGrid
-from pipeline.sources import _pbf, _raster, ae_climate, ae_ghsl_built, ae_osm, ae_osm_land, ae_scad_population
+from pipeline.sources import _osm, _pbf, _raster, ae_climate, ae_ghsl_built, ae_osm, ae_osm_land, ae_scad_population
 
 
 class LandMaskTest(unittest.TestCase):
@@ -57,8 +57,10 @@ class OsmReaderTest(unittest.TestCase):
         self.assertAlmostEqual(km2, 1.007 * 1.106, delta=0.05)
 
     def test_power_units_and_names(self):
-        self.assertEqual(resources.mw_of({"plant:output:electricity": "2 GW"}), 2000.0)
-        self.assertIsNone(resources.mw_of({"plant:output:electricity": "yes"}))
+        self.assertEqual(_osm.parse_mw("2 GW"), 2000.0)
+        self.assertIsNone(_osm.parse_mw("yes"))
+        self.assertTrue(resources.is_water({"name:en": "Fujairah F2 power and desalination plant"}))
+        self.assertFalse(resources.is_water({"name:en": "Layyah Power Plant"}))
         self.assertEqual(resources.clean_name({"name": "\u0645\u062d\u0637\u0629"}), None)
 
     def test_dedupe_keeps_the_larger_site(self):
