@@ -7,7 +7,7 @@ import { esc } from "../format.js";
 // The published site: the one place it is set. index.html's canonical and social-card tags repeat it as literals
 // (crawlers read no JS); keep them equal. Shared images print it without the scheme. When left empty, the page's own
 // host and path are used, except on a local dev server, where SITE_FALLBACK is printed.
-export const SITE_URL = "https://softonsofa.com/are-civ/";
+export const SITE_URL = "https://softonsofa.com/uae-civ/";
 const SITE_FALLBACK = "emirates-map";
 
 export function siteLabel() {

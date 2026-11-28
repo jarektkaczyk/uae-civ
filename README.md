@@ -1,6 +1,6 @@
-# are-civ: The Emirates, the Civ way
+# uae-civ: The Emirates, the Civ way
 
-**Live map:** [softonsofa.com/are-civ](https://softonsofa.com/are-civ/)
+**Live map:** [softonsofa.com/uae-civ](https://softonsofa.com/uae-civ/)
 
 ![The Emirates, the Civ way: painted terrain, the Gulf coast with its islands, the Hajar mountains and city banners](docs/images/hero.jpg)
 
